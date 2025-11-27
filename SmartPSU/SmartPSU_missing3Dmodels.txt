@@ -1,0 +1,36 @@
+### Missing 3D models - created on 2025-11-27 10:56
+### Printed by checking_3D_models plugin
+Board file: C:\Users\mzappia\KicadProjects\SmartPowerSupply\SmartPSU\SmartPSU.kicad_pcb
+3D missing models written to:
+C:\Users\mzappia\KicadProjects\SmartPowerSupply\SmartPSU\SmartPSU_missing3Dmodels.txt
+-------
+('U3', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/ESP-12E.step')
+('R8', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step')
+('R6', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step')
+('R5', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step')
+('R4', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step')
+('R3', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step')
+('C10', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('C9', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0805.step')
+('C2', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0805.step')
+('R1', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step')
+('C23', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('C13', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('J5', 'C:\\Users\\mzappia\\AppData\\Local\\Programs\\KiCad\\9.0\\share\\kicad\\3dmodels\\TerminalBlock.3dshapes\\TerminalBlock_Xinya_XY308-2.54-2P_1x02_P2.54mm_Horizontal.step')
+('C34', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('C24', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('J8', 'C:\\Users\\mzappia\\AppData\\Local\\Programs\\KiCad\\9.0\\share\\kicad\\3dmodels\\TerminalBlock.3dshapes\\TerminalBlock_Xinya_XY308-2.54-2P_1x02_P2.54mm_Horizontal.step')
+('C28', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0805.step')
+('C22', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0805.step')
+('J1', 'C:\\Users\\mzappia\\AppData\\Local\\Programs\\KiCad\\9.0\\share\\kicad\\3dmodels\\TerminalBlock.3dshapes\\TerminalBlock_Xinya_XY308-2.54-2P_1x02_P2.54mm_Horizontal.step')
+('C33', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('C14', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0805.step')
+('U1', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR.step')
+('C11', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('C12', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0805.step')
+('J2', 'C:\\Users\\mzappia\\AppData\\Local\\Programs\\KiCad\\9.0\\share\\kicad\\3dmodels\\TerminalBlock.3dshapes\\TerminalBlock_Xinya_XY308-2.54-2P_1x02_P2.54mm_Horizontal.step')
+('C25', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step')
+('C3', '${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0805.step')
+-------
+NUM of 3D missing models:27
+checked extensions ['.stp', '.step', '.stpZ']
