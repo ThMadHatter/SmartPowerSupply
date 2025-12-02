@@ -1,0 +1,406 @@
+(version 1)
+
+(rule "Board_0-Track width, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track'")
+    (constraint track_width (min 0.15mm))
+)
+
+(rule "Board_0-Track spacing, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track' && B.Type == A.Type")
+    (constraint clearance (min 0.15mm))
+)
+
+# If using exposed copper (no mask cover), uncomment stricter 0.25/0.25 mm:
+# (rule "Track width, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && !A.HasSolderMaskCover()")
+#     (constraint track_width (min 0.25mm))
+# )
+# (rule "Track spacing, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && B.Type == A.Type && (!A.HasSolderMaskCover() || !B.HasSolderMaskCover())")
+#     (constraint clearance (min 0.25mm))
+# )
+
+# Silkscreen legibility and clearance
+(rule "Board_0-Silkscreen text"
+    (layer "?.Silkscreen")
+    (condition "A.Type == 'Text' || A.Type == 'Text Box'")
+    (constraint text_thickness (min 0.15mm))
+    (constraint text_height (min 1.0mm))
+)
+
+(rule "Board_0-Pad to Silkscreen"
+    (layer outer)
+    (condition "A.Type == 'pad' && B.Layer == '?.Silkscreen'")
+    (constraint silk_clearance (min 0.15mm))
+)
+
+# Copper-to-edge
+(rule "Board_0-Edge (routed) to track clearance"
+    (condition "A.Type == 'track'")
+    (constraint edge_clearance (min 0.20mm))
+)
+
+# Uncomment if your panel uses V-cuts
+# (rule "Edge (v-cut) to track clearance"
+#     (condition "A.Type == 'track'")
+#     (constraint edge_clearance (min 0.40mm))
+# )
+
+# Finished hole size limits
+(rule "Board_0-Hole diameter"
+    (constraint hole_size (min 0.20mm) (max 6.30mm))
+)
+
+# Via pad / annular ring: accommodate 0.4 mm via dia with 0.3 mm drill
+# This enforces a thin annular ring; consider increasing via dia to 0.45 mm if possible.
+(rule "Board_0-Annular ring width (via and PTH)"
+    (layer outer)
+    (condition "A.isPlated()")
+    (constraint annular_width (min 0.05mm))
+)
+
+# Via geometry advisory (KiCad can't enforce pad >= hole + 0.10 mm; keep comment for review)
+# JLC recommends via diameter >= hole + 0.10 mm (0.15 mm preferred).
+
+# Slots
+(rule "Board_0-Plated slot minimum width"
+    (layer outer)
+    (condition "A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 0.50mm))
+)
+
+(rule "Board_0-Non-plated slot minimum width"
+    (layer outer)
+    (condition "!A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 1.00mm))
+)
+
+# General clearances
+(rule "Board_0-Clearance: track to pad (different nets)"
+    (condition "A.Type == 'pad' && B.Type == 'track' && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+(rule "Board_0-Clearance: pad/via to pad/via (different nets)"
+    (layer outer)
+    (condition "A.isPlated() && B.isPlated() && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+# Solder mask sliver (optional; useful around fine-pitch pads)
+# (rule "Solder mask min sliver"
+#     (layer outer)
+#     (condition "A.Type == 'pad'")
+#     (constraint solder_mask_min_width (min 0.10mm))
+# )
+
+# NPTH guidance (documented for reviewers; mechanical layer drawing recommended)
+# - Avoid copper around NPTHs; if present, keep ≥0.20-0.25 mm copper clearance to hole edge.
+# - Draw NPTH slots on mechanical layer (GML/GM1/GKO).
+(rule "Board_1-Track width, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track'")
+    (constraint track_width (min 0.15mm))
+)
+
+(rule "Board_1-Track spacing, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track' && B.Type == A.Type")
+    (constraint clearance (min 0.15mm))
+)
+
+# If using exposed copper (no mask cover), uncomment stricter 0.25/0.25 mm:
+# (rule "Track width, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && !A.HasSolderMaskCover()")
+#     (constraint track_width (min 0.25mm))
+# )
+# (rule "Track spacing, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && B.Type == A.Type && (!A.HasSolderMaskCover() || !B.HasSolderMaskCover())")
+#     (constraint clearance (min 0.25mm))
+# )
+
+# Silkscreen legibility and clearance
+(rule "Board_1-Silkscreen text"
+    (layer "?.Silkscreen")
+    (condition "A.Type == 'Text' || A.Type == 'Text Box'")
+    (constraint text_thickness (min 0.15mm))
+    (constraint text_height (min 1.0mm))
+)
+
+(rule "Board_1-Pad to Silkscreen"
+    (layer outer)
+    (condition "A.Type == 'pad' && B.Layer == '?.Silkscreen'")
+    (constraint silk_clearance (min 0.15mm))
+)
+
+# Copper-to-edge
+(rule "Board_1-Edge (routed) to track clearance"
+    (condition "A.Type == 'track'")
+    (constraint edge_clearance (min 0.20mm))
+)
+
+# Uncomment if your panel uses V-cuts
+# (rule "Edge (v-cut) to track clearance"
+#     (condition "A.Type == 'track'")
+#     (constraint edge_clearance (min 0.40mm))
+# )
+
+# Finished hole size limits
+(rule "Board_1-Hole diameter"
+    (constraint hole_size (min 0.20mm) (max 6.30mm))
+)
+
+# Via pad / annular ring: accommodate 0.4 mm via dia with 0.3 mm drill
+# This enforces a thin annular ring; consider increasing via dia to 0.45 mm if possible.
+(rule "Board_1-Annular ring width (via and PTH)"
+    (layer outer)
+    (condition "A.isPlated()")
+    (constraint annular_width (min 0.05mm))
+)
+
+# Via geometry advisory (KiCad can't enforce pad >= hole + 0.10 mm; keep comment for review)
+# JLC recommends via diameter >= hole + 0.10 mm (0.15 mm preferred).
+
+# Slots
+(rule "Board_1-Plated slot minimum width"
+    (layer outer)
+    (condition "A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 0.50mm))
+)
+
+(rule "Board_1-Non-plated slot minimum width"
+    (layer outer)
+    (condition "!A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 1.00mm))
+)
+
+# General clearances
+(rule "Board_1-Clearance: track to pad (different nets)"
+    (condition "A.Type == 'pad' && B.Type == 'track' && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+(rule "Board_1-Clearance: pad/via to pad/via (different nets)"
+    (layer outer)
+    (condition "A.isPlated() && B.isPlated() && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+# Solder mask sliver (optional; useful around fine-pitch pads)
+# (rule "Solder mask min sliver"
+#     (layer outer)
+#     (condition "A.Type == 'pad'")
+#     (constraint solder_mask_min_width (min 0.10mm))
+# )
+
+# NPTH guidance (documented for reviewers; mechanical layer drawing recommended)
+# - Avoid copper around NPTHs; if present, keep ≥0.20-0.25 mm copper clearance to hole edge.
+# - Draw NPTH slots on mechanical layer (GML/GM1/GKO).
+(rule "Board_2-Track width, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track'")
+    (constraint track_width (min 0.15mm))
+)
+
+(rule "Board_2-Track spacing, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track' && B.Type == A.Type")
+    (constraint clearance (min 0.15mm))
+)
+
+# If using exposed copper (no mask cover), uncomment stricter 0.25/0.25 mm:
+# (rule "Track width, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && !A.HasSolderMaskCover()")
+#     (constraint track_width (min 0.25mm))
+# )
+# (rule "Track spacing, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && B.Type == A.Type && (!A.HasSolderMaskCover() || !B.HasSolderMaskCover())")
+#     (constraint clearance (min 0.25mm))
+# )
+
+# Silkscreen legibility and clearance
+(rule "Board_2-Silkscreen text"
+    (layer "?.Silkscreen")
+    (condition "A.Type == 'Text' || A.Type == 'Text Box'")
+    (constraint text_thickness (min 0.15mm))
+    (constraint text_height (min 1.0mm))
+)
+
+(rule "Board_2-Pad to Silkscreen"
+    (layer outer)
+    (condition "A.Type == 'pad' && B.Layer == '?.Silkscreen'")
+    (constraint silk_clearance (min 0.15mm))
+)
+
+# Copper-to-edge
+(rule "Board_2-Edge (routed) to track clearance"
+    (condition "A.Type == 'track'")
+    (constraint edge_clearance (min 0.20mm))
+)
+
+# Uncomment if your panel uses V-cuts
+# (rule "Edge (v-cut) to track clearance"
+#     (condition "A.Type == 'track'")
+#     (constraint edge_clearance (min 0.40mm))
+# )
+
+# Finished hole size limits
+(rule "Board_2-Hole diameter"
+    (constraint hole_size (min 0.20mm) (max 6.30mm))
+)
+
+# Via pad / annular ring: accommodate 0.4 mm via dia with 0.3 mm drill
+# This enforces a thin annular ring; consider increasing via dia to 0.45 mm if possible.
+(rule "Board_2-Annular ring width (via and PTH)"
+    (layer outer)
+    (condition "A.isPlated()")
+    (constraint annular_width (min 0.05mm))
+)
+
+# Via geometry advisory (KiCad can't enforce pad >= hole + 0.10 mm; keep comment for review)
+# JLC recommends via diameter >= hole + 0.10 mm (0.15 mm preferred).
+
+# Slots
+(rule "Board_2-Plated slot minimum width"
+    (layer outer)
+    (condition "A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 0.50mm))
+)
+
+(rule "Board_2-Non-plated slot minimum width"
+    (layer outer)
+    (condition "!A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 1.00mm))
+)
+
+# General clearances
+(rule "Board_2-Clearance: track to pad (different nets)"
+    (condition "A.Type == 'pad' && B.Type == 'track' && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+(rule "Board_2-Clearance: pad/via to pad/via (different nets)"
+    (layer outer)
+    (condition "A.isPlated() && B.isPlated() && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+# Solder mask sliver (optional; useful around fine-pitch pads)
+# (rule "Solder mask min sliver"
+#     (layer outer)
+#     (condition "A.Type == 'pad'")
+#     (constraint solder_mask_min_width (min 0.10mm))
+# )
+
+# NPTH guidance (documented for reviewers; mechanical layer drawing recommended)
+# - Avoid copper around NPTHs; if present, keep ≥0.20-0.25 mm copper clearance to hole edge.
+# - Draw NPTH slots on mechanical layer (GML/GM1/GKO).
+(rule "Board_3-Track width, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track'")
+    (constraint track_width (min 0.15mm))
+)
+
+(rule "Board_3-Track spacing, outer layer (1oz copper)"
+    (layer outer)
+    (condition "A.Type == 'track' && B.Type == A.Type")
+    (constraint clearance (min 0.15mm))
+)
+
+# If using exposed copper (no mask cover), uncomment stricter 0.25/0.25 mm:
+# (rule "Track width, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && !A.HasSolderMaskCover()")
+#     (constraint track_width (min 0.25mm))
+# )
+# (rule "Track spacing, exposed copper"
+#     (layer outer)
+#     (condition "A.Type == 'track' && B.Type == A.Type && (!A.HasSolderMaskCover() || !B.HasSolderMaskCover())")
+#     (constraint clearance (min 0.25mm))
+# )
+
+# Silkscreen legibility and clearance
+(rule "Board_3-Silkscreen text"
+    (layer "?.Silkscreen")
+    (condition "A.Type == 'Text' || A.Type == 'Text Box'")
+    (constraint text_thickness (min 0.15mm))
+    (constraint text_height (min 1.0mm))
+)
+
+(rule "Board_3-Pad to Silkscreen"
+    (layer outer)
+    (condition "A.Type == 'pad' && B.Layer == '?.Silkscreen'")
+    (constraint silk_clearance (min 0.15mm))
+)
+
+# Copper-to-edge
+(rule "Board_3-Edge (routed) to track clearance"
+    (condition "A.Type == 'track'")
+    (constraint edge_clearance (min 0.20mm))
+)
+
+# Uncomment if your panel uses V-cuts
+# (rule "Edge (v-cut) to track clearance"
+#     (condition "A.Type == 'track'")
+#     (constraint edge_clearance (min 0.40mm))
+# )
+
+# Finished hole size limits
+(rule "Board_3-Hole diameter"
+    (constraint hole_size (min 0.20mm) (max 6.30mm))
+)
+
+# Via pad / annular ring: accommodate 0.4 mm via dia with 0.3 mm drill
+# This enforces a thin annular ring; consider increasing via dia to 0.45 mm if possible.
+(rule "Board_3-Annular ring width (via and PTH)"
+    (layer outer)
+    (condition "A.isPlated()")
+    (constraint annular_width (min 0.05mm))
+)
+
+# Via geometry advisory (KiCad can't enforce pad >= hole + 0.10 mm; keep comment for review)
+# JLC recommends via diameter >= hole + 0.10 mm (0.15 mm preferred).
+
+# Slots
+(rule "Board_3-Plated slot minimum width"
+    (layer outer)
+    (condition "A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 0.50mm))
+)
+
+(rule "Board_3-Non-plated slot minimum width"
+    (layer outer)
+    (condition "!A.isPlated() && A.Type == 'pad' && A.Shape == 'oval' && A.hasSlot()")
+    (constraint hole_size (min 1.00mm))
+)
+
+# General clearances
+(rule "Board_3-Clearance: track to pad (different nets)"
+    (condition "A.Type == 'pad' && B.Type == 'track' && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+(rule "Board_3-Clearance: pad/via to pad/via (different nets)"
+    (layer outer)
+    (condition "A.isPlated() && B.isPlated() && A.Net != B.Net")
+    (constraint clearance (min 0.15mm))
+)
+
+# Solder mask sliver (optional; useful around fine-pitch pads)
+# (rule "Solder mask min sliver"
+#     (layer outer)
+#     (condition "A.Type == 'pad'")
+#     (constraint solder_mask_min_width (min 0.10mm))
+# )
+
+# NPTH guidance (documented for reviewers; mechanical layer drawing recommended)
+# - Avoid copper around NPTHs; if present, keep ≥0.20-0.25 mm copper clearance to hole edge.
+# - Draw NPTH slots on mechanical layer (GML/GM1/GKO).

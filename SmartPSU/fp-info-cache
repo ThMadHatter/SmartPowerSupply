@@ -1,4 +1,4 @@
-26996598154315702
+27000128790087429
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -61418,6 +61418,13 @@ IND-TH_4P-L16.0-W12.0-P8.00-D0.6-LS7.00
 4
 4
 EasyEDA
+RES-ADJ-SMD_3P-L3.4-W3.1_303-53
+
+
+0
+3
+3
+EasyEDA
 RES-ADJ-SMD_VG039NCH
 
 
@@ -61445,6 +61452,13 @@ SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL
 0
 8
 8
+EasyEDA
+SOT-223_L6.7-W3.5-P2.30-BR
+
+
+0
+4
+4
 EasyEDA
 WIFIM-SMD_ESPC2-M1
 

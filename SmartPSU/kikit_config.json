@@ -1,0 +1,16 @@
+{
+    "layout": {
+        "hspace": "1mm",
+        "vspace": "1mm",
+        "rows": "2",
+        "cols": "2"
+    },
+    "tabs": {
+        "type": "fixed",
+        "vwidth": "15mm",
+        "hwidth": "10mm"
+    },
+    "cuts": {
+        "type": "vcuts"
+    }
+}
